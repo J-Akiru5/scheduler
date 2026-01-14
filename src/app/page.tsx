@@ -1,65 +1,69 @@
-import Image from "next/image";
+import ScheduleHeader from "@/components/ScheduleHeader";
+import DayCard from "@/components/DayCard";
+import MobileDaySection from "@/components/MobileDaySection";
+import LunchBreak from "@/components/LunchBreak";
+import Sparkle from "@/components/Sparkle";
+import { scheduleData } from "@/data/scheduleData";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen p-4 md:p-8 relative overflow-x-hidden selection:bg-purple-300/50">
+
+      {/* Decorative Background Elements */}
+      <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none -z-10">
+        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-300/30 rounded-full blur-[100px] animate-[float_10s_ease-in-out_infinite]" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-300/30 rounded-full blur-[80px] animate-[float_15s_ease-in-out_infinite_reverse]" />
+
+        {/* Subtle Sparkles */}
+        <Sparkle className="absolute top-[10%] left-[5%] w-6 h-6 text-white/40 animate-pulse" />
+        <Sparkle className="absolute top-[20%] right-[10%] w-4 h-4 text-white/30 animate-pulse delay-700" />
+        <Sparkle className="absolute bottom-[15%] left-[20%] w-5 h-5 text-white/30 animate-pulse delay-300" />
+        <Sparkle className="absolute bottom-[30%] right-[5%] w-8 h-8 text-white/20 animate-pulse delay-1000" />
+      </div>
+
+      <div className="max-w-[1920px] mx-auto flex flex-col gap-6 md:gap-8">
+
+        {/* Desktop Header */}
+        <div className="hidden md:block">
+          <ScheduleHeader />
+        </div>
+
+        {/* Mobile Header - Simple Title */}
+        <div className="md:hidden flex flex-col items-center justify-center pt-8 pb-4 text-center">
+          <h1 className="text-3xl font-heading font-normal text-white drop-shadow-md">
+            2nd Semester Schedule
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-sm text-purple-100/80 mt-1 uppercase tracking-widest">
+            BSIT 3C-WM | A.Y. 2025-2026
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Desktop Grid Layout */}
+        <div className="hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 pb-20">
+          {scheduleData.map((daySchedule, idx) => (
+            <DayCard key={`desktop-${idx}`} schedule={daySchedule} />
+          ))}
         </div>
-      </main>
-    </div>
+
+        {/* Mobile List Layout */}
+        <div className="md:hidden flex flex-col pb-20">
+          {scheduleData.map((daySchedule, idx) => (
+            <div key={`mobile-${idx}`}>
+              <MobileDaySection schedule={daySchedule} />
+              {/* Insert global lunch break after Thursday (index 3) */}
+              {idx === 3 && (
+                <div className="my-6">
+                  <LunchBreak />
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <footer className="text-center text-purple-900/40 text-xs pb-4">
+          <p>ISUFST Class Schedule Visualization &bull; Designed by Antigravity</p>
+        </footer>
+      </div>
+    </main>
   );
 }
